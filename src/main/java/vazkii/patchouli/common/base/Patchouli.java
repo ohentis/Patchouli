@@ -1,21 +1,22 @@
 package vazkii.patchouli.common.base;
 
+
+import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.SidedProxy;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import vazkii.patchouli.Tags;
+
 import java.lang.management.ManagementFactory;
 
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.Mod.EventHandler;
-import net.minecraftforge.fml.common.Mod.Instance;
-import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLLoadCompleteEvent;
-import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-@Mod(modid = Patchouli.MOD_ID, name = Patchouli.MOD_NAME)
+
+@Mod(modid = Patchouli.MOD_ID, version= Tags.VERSION, name = Patchouli.MOD_NAME,  acceptedMinecraftVersions = "[1.7.10]")
 public class Patchouli {
 
 	public static boolean debug = ManagementFactory.getRuntimeMXBean().getInputArguments().toString().indexOf("-agentlib:jdwp") > 0;
-	
+
 	// Mod Constants
 	public static final String MOD_ID = "patchouli";
 	public static final String MOD_NAME = "Patchouli";
@@ -26,23 +27,23 @@ public class Patchouli {
 	public static final String COMMON_PROXY = "vazkii.patchouli.common.base.CommonProxy";
 	public static final String CLIENT_PROXY = "vazkii.patchouli.client.base.ClientProxy";
 
-	@Instance(value = MOD_ID)
+	@Mod.Instance(value = MOD_ID)
 	public static Patchouli instance;
 
 	@SidedProxy(clientSide = CLIENT_PROXY, serverSide = COMMON_PROXY)
 	public static CommonProxy proxy;
 
-	@EventHandler
+	@Mod.EventHandler
 	public void preInit(FMLPreInitializationEvent event) {
 		proxy.preInit(event);
 	}
 
-	@EventHandler
+	@Mod.EventHandler
 	public void init(FMLInitializationEvent event) {
 		proxy.init(event);
 	}
 
-	@EventHandler
+	@Mod.EventHandler
 	public void loadComplete(FMLLoadCompleteEvent event) {
 		proxy.loadComplete(event);
 	}
